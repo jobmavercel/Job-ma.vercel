@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobs-MA | لوحة النشر التلقائي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00875A;
+  --green-light: #00BF7A;
+  --green-dark: #004D33;
+  --gold: #E8A020;
+  --red: #C1121F;
+  --blue: #1565C0;
+  --purple: #6A1B9A;
+  --bg: #0F1117;
+  --bg2: #1A1D27;
+  --bg3: #22263A;
+  --border: #2A2D3E;
+  --text: #E8EAF0;
+  --text2: #8B8FA8;
+  --white: #FFFFFF;
+  --radius: 14px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+/* HEADER */
+header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.logo { font-size: 20px; font-weight: 900; color: var(--green-light); display:flex; align-items:center; gap:10px; }
+.logo-dot { width:10px; height:10px; background:var(--green-light); border-radius:50%; animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.header-status { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text2); }
+.status-dot { width:8px; height:8px; background:#22c55e; border-radius:50%; box-shadow:0 0 8px #22c55e; animation:blink 2s infinite; }
+
+/* SIDEBAR NAV */
+.layout { display:grid; grid-template-columns:220px 1fr; min-height:calc(100vh - 64px); }
+.sidebar {
+  background: var(--bg2);
+  border-left: 1px solid var(--border);
+  padding: 20px 0;
+}
+.nav-section { padding: 0 16px; margin-bottom: 6px; }
+.nav-label { font-size:10px; font-weight:700; color:var(--text2); letter-spacing:2px; text-transform:uppercase; padding: 12px 8px 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text2);
+  transition: all 0.2s;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background:var(--bg3); color:var(--text); }
+.nav-item.active { background: rgba(0,135,90,0.15); color:var(--green-light); }
+.nav-item .nav-icon { font-size:18px; width:24px; text-align:center; }
+.nav-badge { margin-right:auto; background:var(--green); color:white; font-size:11px; font-weight:700; padding:2px 8px; border-radius:50px; }
+
+/* MAIN */
+.main { padding: 30px; overflow-y:auto; }
+.page { display:none; }
+.page.active { display:block; }
+
+/* PAGE HEADER */
+.page-header { margin-bottom: 28px; }
+.page-title { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+.page-sub { font-size: 14px; color:var(--text2); }
+
+/* STATS ROW */
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+.stat-card {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  transition:all 0.2s;
+}
+.stat-card:hover { border-color:var(--green); transform:translateY(-2px); }
+.stat-icon { font-size:28px; margin-bottom:10px; }
+.stat-val { font-size:28px; font-weight:900; margin-bottom:4px; }
+.stat-label { font-size:12px; color:var(--text2); }
+.stat-green { color:var(--green-light); }
+.stat-gold { color:var(--gold); }
+.stat-blue { color:#60A5FA; }
+.stat-purple { color:#C084FC; }
+
+/* CARDS */
+.card {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+  margin-bottom:20px;
+}
+.card-title {
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.card-title .badge {
+  font-size:11px;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:50px;
+  margin-right:auto;
+}
+.badge-green { background:rgba(0,135,90,0.2); color:var(--green-light); }
+.badge-gold { background:rgba(232,160,32,0.2); color:var(--gold); }
+.badge-blue { background:rgba(21,101,192,0.2); color:#60A5FA; }
+.badge-red { background:rgba(193,18,31,0.2); color:#F87171; }
+
+/* RSS SOURCES */
+.source-list { display:flex; flex-direction:column; gap:10px; }
+.source-item {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 16px;
+  background:var(--bg3);
+  border-radius:10px;
+  border:1px solid var(--border);
+  transition:all 0.2s;
+}
+.source-item:hover { border-color:var(--green); }
+.source-favicon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; color:white; flex-shrink:0; font-family:'Fira Code',monospace; }
+.source-info { flex:1; }
+.source-name { font-size:14px; font-weight:700; }
+.source-url { font-size:12px; color:var(--text2); font-family:'Fira Code',monospace; }
+.source-stats { font-size:12px; color:var(--green-light); margin-top:3px; }
+.toggle-switch { position:relative; width:44px; height:24px; }
+.toggle-switch input { opacity:0; width:0; height:0; }
+.toggle-slider {
+  position:absolute; inset:0;
+  background:var(--border);
+  border-radius:50px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.toggle-slider:before {
+  content:'';
+  position:absolute;
+  width:18px; height:18px;
+  left:3px; top:3px;
+  background:white;
+  border-radius:50%;
+  transition:0.3s;
+}
+input:checked + .toggle-slider { background:var(--green); }
+input:checked + .toggle-slider:before { transform:translateX(20px); }
+
+.add-source-btn {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  border:2px dashed var(--border);
+  border-radius:10px;
+  color:var(--text2);
+  cursor:pointer;
+  font-size:14px;
+  font-family:'Cairo',sans-serif;
+  background:transparent;
+  width:100%;
+  transition:all 0.2s;
+}
+.add-source-btn:hover { border-color:var(--green); color:var(--green-light); background:rgba(0,135,90,0.05); }
+
+/* RSS FEED ITEMS */
+.feed-items { display:flex; flex-direction:column; gap:10px; max-height:400px; overflow-y:auto; }
+.feed-item {
+  display:flex;
+  gap:14px;
+  padding:14px;
+  background:var(--bg3);
+  border-radius:10px;
+  border:1px solid var(--border);
+  align-items:flex-start;
+  transition:all 0.2s;
+}
+.feed-item:hover { border-color:var(--border); background:var(--bg2); }
+.feed-source-tag {
+  font-size:10px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:50px;
+  white-space:nowrap;
+  flex-shrink:0;
+  margin-top:2px;
+}
+.feed-content { flex:1; }
+.feed-title { font-size:14px; font-weight:600; margin-bottom:4px; line-height:1.4; }
+.feed-title a { color:var(--text); text-decoration:none; }
+.feed-title a:hover { color:var(--green-light); }
+.feed-meta { font-size:12px; color:var(--text2); }
+.feed-actions { display:flex; gap:6px; flex-shrink:0; }
+.btn-sm {
+  padding:6px 12px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  border:none;
+  font-family:'Cairo',sans-serif;
+  transition:all 0.2s;
+}
+.btn-green { background:rgba(0,135,90,0.2); color:var(--green-light); }
+.btn-green:hover { background:var(--green); color:white; }
+.btn-gold { background:rgba(232,160,32,0.2); color:var(--gold); }
+.btn-gold:hover { background:var(--gold); color:white; }
+.btn-red { background:rgba(193,18,31,0.15); color:#F87171; }
+.btn-red:hover { background:var(--red); color:white; }
+
+/* AI GENERATOR */
+.ai-form { display:grid; gap:16px; }
+.form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-group { display:flex; flex-direction:column; gap:8px; }
+.form-label { font-size:13px; font-weight:700; color:var(--text2); }
+.form-input, .form-select, .form-textarea {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px 14px;
+  font-size:14px;
+  font-family:'Cairo',sans-serif;
+  color:var(--text);
+  outline:none;
+  transition:border-color 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--green); }
+.form-select option { background:var(--bg2); }
+.form-textarea { min-height:100px; resize:vertical; }
+
+.topic-chips { display:flex; gap:8px; flex-wrap:wrap; }
+.topic-chip {
+  padding:7px 14px;
+  border-radius:50px;
+  border:1px solid var(--border);
+  background:var(--bg3);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  color:var(--text2);
+  transition:all 0.2s;
+}
+.topic-chip:hover, .topic-chip.selected { background:rgba(0,135,90,0.2); color:var(--green-light); border-color:var(--green); }
+
+.btn-generate {
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  color:white;
+  border:none;
+  padding:14px 28px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  transition:all 0.2s;
+  box-shadow:0 4px 20px rgba(0,135,90,0.3);
+}
+.btn-generate:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,135,90,0.4); }
+.btn-generate:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+/* AI OUTPUT */
+.ai-output {
+  background:var(--bg3);
+  border:1px solid var(--green);
+  border-radius:var(--radius);
+  padding:24px;
+  margin-top:20px;
+  display:none;
+  animation:fadeIn 0.5s ease;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.ai-output.show { display:block; }
+.ai-output-title { font-size:20px; font-weight:800; color:var(--green-light); margin-bottom:12px; }
+.ai-output-body { font-size:14px; line-height:1.9; color:var(--text); white-space:pre-wrap; }
+.ai-output-actions { display:flex; gap:10px; margin-top:18px; }
+
+.btn-primary {
+  background:var(--green);
+  color:white;
+  border:none;
+  padding:11px 22px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  transition:all 0.2s;
+}
+.btn-primary:hover { background:var(--green-dark); }
+.btn-secondary {
+  background:var(--bg2);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:11px 22px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  transition:all 0.2s;
+}
+.btn-secondary:hover { border-color:var(--green); color:var(--green-light); }
+
+/* LOADING */
+.loading-bar {
+  height:3px;
+  background:linear-gradient(90deg,var(--green),var(--green-light),var(--green));
+  background-size:200% 100%;
+  border-radius:50px;
+  animation:loading 1.5s linear infinite;
+  display:none;
+}
+.loading-bar.show { display:block; }
+@keyframes loading { 0%{background-position:0% 0%} 100%{background-position:200% 0%} }
+
+/* JOB API */
+.api-sources { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px; }
+.api-card {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:all 0.2s;
+}
+.api-card:hover { border-color:var(--green); }
+.api-card-top { display:flex; align-items:center; gap:12px; }
+.api-logo { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:900; color:white; }
+.api-name { font-size:15px; font-weight:700; }
+.api-type { font-size:11px; color:var(--text2); }
+.api-status { font-size:12px; display:flex; align-items:center; gap:6px; }
+.dot-green { width:7px; height:7px; background:#22c55e; border-radius:50%; }
+.dot-gold { width:7px; height:7px; background:var(--gold); border-radius:50%; }
+.api-btn {
+  background:rgba(0,135,90,0.15);
+  color:var(--green-light);
+  border:1px solid rgba(0,135,90,0.3);
+  padding:8px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  transition:all 0.2s;
+  text-align:center;
+}
+.api-btn:hover { background:var(--green); color:white; border-color:var(--green); }
+
+/* PUBLISHED ARTICLES TABLE */
+.articles-table { width:100%; border-collapse:collapse; }
+.articles-table th {
+  text-align:right;
+  padding:12px 14px;
+  font-size:12px;
+  color:var(--text2);
+  font-weight:700;
+  letter-spacing:1px;
+  border-bottom:1px solid var(--border);
+}
+.articles-table td {
+  padding:14px;
+  font-size:13px;
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+.articles-table tr:hover td { background:var(--bg3); }
+.article-type-badge {
+  padding:4px 10px;
+  border-radius:50px;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* SCHEDULE */
+.schedule-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+.schedule-day {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 8px;
+  text-align:center;
+}
+.schedule-day-name { font-size:11px; color:var(--text2); font-weight:700; margin-bottom:8px; }
+.schedule-slots { display:flex; flex-direction:column; gap:4px; }
+.schedule-slot {
+  padding:5px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:600;
+  text-align:center;
+}
+.slot-rss { background:rgba(21,101,192,0.2); color:#60A5FA; }
+.slot-ai { background:rgba(0,135,90,0.2); color:var(--green-light); }
+.slot-jobs { background:rgba(232,160,32,0.2); color:var(--gold); }
+.slot-empty { background:var(--bg); color:var(--text2); font-style:italic; }
+
+/* NOTIFICATION TOAST */
+.toast {
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--green-dark);
+  color:white;
+  padding:14px 24px;
+  border-radius:50px;
+  font-size:14px;
+  font-weight:700;
+  z-index:9999;
+  border:1px solid var(--green);
+  transition:transform 0.3s ease;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  white-space:nowrap;
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+@media(max-width:900px) {
+  .layout { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+  .stats-row { grid-template-columns:1fr 1fr; }
+  .api-sources { grid-template-columns:1fr; }
+  .form-row-2 { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Jobs-MA — لوحة النشر التلقائي
+  </div>
+  <div class="header-status">
+    <div class="status-dot"></div>
+    النظام يعمل | آخر نشر: منذ 23 دقيقة
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="nav-section">
+      <div class="nav-label">القائمة</div>
+      <div class="nav-item active" onclick="showPage('dashboard')"><span class="nav-icon">📊</span> لوحة التحكم</div>
+      <div class="nav-item" onclick="showPage('rss')"><span class="nav-icon">📡</span> موجز RSS <span class="nav-badge">3</span></div>
+      <div class="nav-item" onclick="showPage('ai')"><span class="nav-icon">🤖</span> كاتب الذكاء الاصطناعي</div>
+      <div class="nav-item" onclick="showPage('jobs-api')"><span class="nav-icon">🔌</span> تجميع الوظائف API</div>
+      <div class="nav-item" onclick="showPage('published')"><span class="nav-icon">📋</span> المنشورات</div>
+      <div class="nav-item" onclick="showPage('schedule')"><span class="nav-icon">🗓️</span> جدول النشر</div>
+    </div>
+    <div class="nav-section" style="margin-top:20px">
+      <div class="nav-label">الإعدادات</div>
+      <div class="nav-item"><span class="nav-icon">⚙️</span> الإعدادات</div>
+      <div class="nav-item"><span class="nav-icon">🔑</span> مفاتيح API</div>
+      <div class="nav-item"><span class="nav-icon">↩️</span> <a href="index.html" style="color:inherit;text-decoration:none">العودة للموقع</a></div>
+    </div>
+  </nav>
+
+  <div class="main">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-title">📊 لوحة التحكم</div>
+        <div class="page-sub">نظرة شاملة على نشاط الموقع التلقائي</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">📡</div>
+          <div class="stat-val stat-blue">47</div>
+          <div class="stat-label">روابط RSS اليوم</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🤖</div>
+          <div class="stat-val stat-green">12</div>
+          <div class="stat-label">مقالات AI نُشرت</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💼</div>
+          <div class="stat-val stat-gold">284</div>
+          <div class="stat-label">وظائف من APIs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-val stat-purple">8,429</div>
+          <div class="stat-label">مشاهدة اليوم</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <div class="card-title">⚡ النشاط الأخير</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg3);border-radius:8px">
+              <span style="font-size:20px">🤖</span>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">نُشر: "10 نصائح للمقابلة المهنية"</div>
+                <div style="font-size:11px;color:var(--text2)">ذكاء اصطناعي · منذ 23 دقيقة</div>
+              </div>
+              <span style="font-size:11px;color:var(--green-light);font-weight:700">✅ منشور</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg3);border-radius:8px">
+              <span style="font-size:20px">📡</span>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">RSS: 5 روابط جديدة من Rekrute</div>
+                <div style="font-size:11px;color:var(--text2)">RSS Feed · منذ ساعة</div>
+              </div>
+              <span style="font-size:11px;color:#60A5FA;font-weight:700">🔗 مضاف</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg3);border-radius:8px">
+              <span style="font-size:20px">💼</span>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">API: 38 وظيفة جديدة من Adzuna</div>
+                <div style="font-size:11px;color:var(--text2)">Job API · منذ ساعتين</div>
+              </div>
+              <span style="font-size:11px;color:var(--gold);font-weight:700">💼 مستورد</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg3);border-radius:8px">
+              <span style="font-size:20px">🤖</span>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">نُشر: "أفضل الشركات في الدار البيضاء"</div>
+                <div style="font-size:11px;color:var(--text2)">ذكاء اصطناعي · منذ 3 ساعات</div>
+              </div>
+              <span style="font-size:11px;color:var(--green-light);font-weight:700">✅ منشور</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🗓️ جدول اليوم</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text2);width:50px;text-align:center">09:00</span>
+              <div style="flex:1;padding:10px 14px;background:rgba(0,135,90,0.15);border-radius:8px;border-right:3px solid var(--green)">
+                <div style="font-size:13px;font-weight:700;color:var(--green-light)">🤖 مقال AI تلقائي</div>
+                <div style="font-size:11px;color:var(--text2)">نصائح سوق العمل</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text2);width:50px;text-align:center">12:00</span>
+              <div style="flex:1;padding:10px 14px;background:rgba(21,101,192,0.15);border-radius:8px;border-right:3px solid #60A5FA">
+                <div style="font-size:13px;font-weight:700;color:#60A5FA">📡 تحديث RSS</div>
+                <div style="font-size:11px;color:var(--text2)">جميع المصادر</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text2);width:50px;text-align:center">15:00</span>
+              <div style="flex:1;padding:10px 14px;background:rgba(232,160,32,0.15);border-radius:8px;border-right:3px solid var(--gold)">
+                <div style="font-size:13px;font-weight:700;color:var(--gold)">💼 استيراد وظائف</div>
+                <div style="font-size:11px;color:var(--text2)">Adzuna + RemoteOK</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text2);width:50px;text-align:center">20:00</span>
+              <div style="flex:1;padding:10px 14px;background:rgba(0,135,90,0.15);border-radius:8px;border-right:3px solid var(--green)">
+                <div style="font-size:13px;font-weight:700;color:var(--green-light)">🤖 مقال AI مسائي</div>
+                <div style="font-size:11px;color:var(--text2)">دليل المهن</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RSS PAGE ===== -->
+    <div class="page" id="page-rss">
+      <div class="page-header">
+        <div class="page-title">📡 موجز RSS — روابط قانونية</div>
+        <div class="page-sub">يعرض روابط للمقالات الأصلية مع ملخص قصير — قانوني 100% ولا ينتهك حقوق الملكية</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">المصادر المفعّلة <span class="badge badge-blue">قانوني ✅</span></div>
+        <div class="source-list">
+          <div class="source-item">
+            <div class="source-favicon" style="background:#e74c3c">R</div>
+            <div class="source-info">
+              <div class="source-name">Rekrute.com</div>
+              <div class="source-url">rekrute.com/rss/offres.xml</div>
+              <div class="source-stats">✅ 47 رابط مستورد اليوم</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" checked onchange="toggleSource(this,'Rekrute')"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="source-item">
+            <div class="source-favicon" style="background:#3498db">E</div>
+            <div class="source-info">
+              <div class="source-name">Emploi.ma</div>
+              <div class="source-url">emploi.ma/feed/</div>
+              <div class="source-stats">✅ 23 رابط مستورد اليوم</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" checked onchange="toggleSource(this,'Emploi.ma')"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="source-item">
+            <div class="source-favicon" style="background:#27ae60">M</div>
+            <div class="source-info">
+              <div class="source-name">Marocannonces.ma</div>
+              <div class="source-url">marocannonces.ma/emploi/rss</div>
+              <div class="source-stats">⏸️ متوقف مؤقتاً</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" onchange="toggleSource(this,'Marocannonces')"><span class="toggle-slider"></span></label>
+          </div>
+          <button class="add-source-btn" onclick="addSource()">+ إضافة مصدر RSS جديد</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">آخر الروابط المستوردة
+          <button class="btn-sm btn-green" onclick="refreshRSS()" style="margin-right:auto">🔄 تحديث الآن</button>
+        </div>
+        <div class="loading-bar" id="rssLoading"></div>
+        <div class="feed-items" id="feedItems">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AI WRITER ===== -->
+    <div class="page" id="page-ai">
+      <div class="page-header">
+        <div class="page-title">🤖 كاتب الذكاء الاصطناعي</div>
+        <div class="page-sub">يكتب محتوى أصلياً 100% عن سوق العمل بالمغرب — لا نسخ، لا انتهاك</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">إعدادات المقال <span class="badge badge-green">محتوى أصلي 100%</span></div>
+        <div class="ai-form">
+          <div class="form-group">
+            <label class="form-label">اختر موضوعاً</label>
+            <div class="topic-chips">
+              <div class="topic-chip selected" onclick="selectTopic(this)">💼 نصائح البحث عن عمل</div>
+              <div class="topic-chip" onclick="selectTopic(this)">📝 كتابة السيرة الذاتية</div>
+              <div class="topic-chip" onclick="selectTopic(this)">🎤 المقابلة المهنية</div>
+              <div class="topic-chip" onclick="selectTopic(this)">📊 أخبار سوق العمل بالمغرب</div>
+              <div class="topic-chip" onclick="selectTopic(this)">🏙️ دليل الشركات بالمدن</div>
+              <div class="topic-chip" onclick="selectTopic(this)">💰 الرواتب والمفاوضة</div>
+              <div class="topic-chip" onclick="selectTopic(this)">🎓 المهارات المطلوبة 2024</div>
+              <div class="topic-chip" onclick="selectTopic(this)">🌍 العمل عن بُعد بالمغرب</div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">اللغة</label>
+              <select class="form-select">
+                <option>العربية</option>
+                <option>الفرنسية</option>
+                <option>الإنجليزية</option>
+                <option>عربي + فرنسي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">طول المقال</label>
+              <select class="form-select">
+                <option>قصير (300 كلمة)</option>
+                <option selected>متوسط (600 كلمة)</option>
+                <option>طويل (1200 كلمة)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">تفاصيل إضافية (اختياري)</label>
+            <input type="text" class="form-input" placeholder="مثال: التركيز على قطاع تقنية المعلومات بالدار البيضاء..." id="aiExtra">
+          </div>
+
+          <div style="display:flex;align-items:center;gap:14px">
+            <button class="btn-generate" onclick="generateAI()" id="genBtn">
+              <span>✨</span> توليد المقال تلقائياً
+            </button>
+            <div style="font-size:13px;color:var(--text2)">
+              ⏱️ يستغرق ~15 ثانية
+            </div>
+          </div>
+        </div>
+
+        <div class="loading-bar" id="aiLoading" style="margin-top:16px"></div>
+
+        <div class="ai-output" id="aiOutput">
+          <div class="ai-output-title" id="aiTitle"></div>
+          <div class="ai-output-body" id="aiBody"></div>
+          <div class="ai-output-actions">
+            <button class="btn-primary" onclick="publishArticle()">✅ نشر على الموقع</button>
+            <button class="btn-secondary" onclick="generateAI()">🔄 إعادة التوليد</button>
+            <button class="btn-secondary" onclick="copyArticle()">📋 نسخ النص</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⚙️ النشر التلقائي المجدول <span class="badge badge-gold">جدولة</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+          <div class="form-group">
+            <label class="form-label">عدد المقالات يومياً</label>
+            <select class="form-select">
+              <option>1 مقال</option>
+              <option selected>2 مقالات</option>
+              <option>3 مقالات</option>
+              <option>5 مقالات</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">وقت النشر الأول</label>
+            <input type="time" class="form-input" value="09:00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">وقت النشر الثاني</label>
+            <input type="time" class="form-input" value="20:00">
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:14px" onclick="saveSchedule()">💾 حفظ الجدول</button>
+      </div>
+    </div>
+
+    <!-- ===== JOBS API ===== -->
+    <div class="page" id="page-jobs-api">
+      <div class="page-header">
+        <div class="page-title">🔌 تجميع الوظائف — APIs رسمية</div>
+        <div class="page-sub">استيراد وظائف حقيقية من APIs مرخصة — قانوني وشرعي بالكامل</div>
+      </div>
+
+      <div class="api-sources">
+        <div class="api-card">
+          <div class="api-card-top">
+            <div class="api-logo" style="background:#e74c3c">Az</div>
+            <div>
+              <div class="api-name">Adzuna API</div>
+              <div class="api-type">وظائف المغرب — مجاني</div>
+            </div>
+          </div>
+          <div class="api-status"><div class="dot-green"></div> متصل — 1,240 وظيفة</div>
+          <input type="text" class="form-input" placeholder="APP_ID:APP_KEY" style="font-size:12px;font-family:'Fira Code',monospace">
+          <button class="api-btn" onclick="syncAPI('Adzuna')">🔄 مزامنة الآن</button>
+        </div>
+
+        <div class="api-card">
+          <div class="api-card-top">
+            <div class="api-logo" style="background:#1abc9c">RO</div>
+            <div>
+              <div class="api-name">RemoteOK API</div>
+              <div class="api-type">عمل عن بُعد — مجاني بالكامل</div>
+            </div>
+          </div>
+          <div class="api-status"><div class="dot-green"></div> متصل — 387 وظيفة</div>
+          <input type="text" class="form-input" placeholder="لا يحتاج مفتاح — مجاني" style="font-size:12px;font-family:'Fira Code',monospace" disabled>
+          <button class="api-btn" onclick="syncAPI('RemoteOK')">🔄 مزامنة الآن</button>
+        </div>
+
+        <div class="api-card">
+          <div class="api-card-top">
+            <div class="api-logo" style="background:#9b59b6">JG</div>
+            <div>
+              <div class="api-name">Jobicy API</div>
+              <div class="api-type">وظائف دولية — مجاني</div>
+            </div>
+          </div>
+          <div class="api-status"><div class="dot-gold"></div> غير مفعّل</div>
+          <input type="text" class="form-input" placeholder="API_KEY من jobicy.com" style="font-size:12px;font-family:'Fira Code',monospace">
+          <button class="api-btn" onclick="syncAPI('Jobicy')">🔌 تفعيل</button>
+        </div>
+
+        <div class="api-card">
+          <div class="api-card-top">
+            <div class="api-logo" style="background:#2c3e50">JS</div>
+            <div>
+              <div class="api-name">Jooble API</div>
+              <div class="api-type">مجمّع عالمي — مجاني</div>
+            </div>
+          </div>
+          <div class="api-status"><div class="dot-gold"></div> غير مفعّل</div>
+          <input type="text" class="form-input" placeholder="API_KEY من jooble.org" style="font-size:12px;font-family:'Fira Code',monospace">
+          <button class="api-btn" onclick="syncAPI('Jooble')">🔌 تفعيل</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⚙️ إعدادات الاستيراد</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label">فلتر البلد</label>
+            <select class="form-select">
+              <option>المغرب فقط</option>
+              <option>المغرب + فرنسا</option>
+              <option>كل الدول</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">تكرار المزامنة</label>
+            <select class="form-select">
+              <option>كل ساعة</option>
+              <option selected>كل 3 ساعات</option>
+              <option>مرتين يومياً</option>
+              <option>يومياً</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">حد الوظائف</label>
+            <select class="form-select">
+              <option>100 وظيفة</option>
+              <option selected>500 وظيفة</option>
+              <option>1000 وظيفة</option>
+              <option>بلا حد</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="saveAPISettings()">💾 حفظ الإعدادات</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🗂️ كيف تحصل على مفاتيح API مجاناً <span class="badge badge-green">دليل</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="padding:12px 16px;background:var(--bg3);border-radius:10px;border-right:3px solid #60A5FA">
+            <div style="font-size:14px;font-weight:700;color:#60A5FA;margin-bottom:4px">1. Adzuna — المفضل للمغرب</div>
+            <div style="font-size:13px;color:var(--text2)">اذهب إلى developer.adzuna.com → سجل مجاناً → احصل على APP_ID و APP_KEY فوراً. يتيح 250 طلب/يوم مجاناً.</div>
+          </div>
+          <div style="padding:12px 16px;background:var(--bg3);border-radius:10px;border-right:3px solid var(--green)">
+            <div style="font-size:14px;font-weight:700;color:var(--green-light);margin-bottom:4px">2. RemoteOK — لا يحتاج مفتاح</div>
+            <div style="font-size:13px;color:var(--text2)">API مفتوح تماماً: remoteok.com/api — استخدمه مباشرة بدون تسجيل.</div>
+          </div>
+          <div style="padding:12px 16px;background:var(--bg3);border-radius:10px;border-right:3px solid var(--gold)">
+            <div style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px">3. Jooble — تواصل بالإيميل</div>
+            <div style="font-size:13px;color:var(--text2)">اذهب إلى jooble.org/api → أرسل طلباً بإيميلك → يرسلون لك المفتاح خلال 24 ساعة.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PUBLISHED ===== -->
+    <div class="page" id="page-published">
+      <div class="page-header">
+        <div class="page-title">📋 المنشورات</div>
+        <div class="page-sub">كل المحتوى المنشور تلقائياً</div>
+      </div>
+      <div class="card">
+        <table class="articles-table">
+          <thead>
+            <tr>
+              <th>العنوان</th>
+              <th>النوع</th>
+              <th>التاريخ</th>
+              <th>المشاهدات</th>
+              <th>الإجراء</th>
+            </tr>
+          </thead>
+          <tbody id="articlesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== SCHEDULE ===== -->
+    <div class="page" id="page-schedule">
+      <div class="page-header">
+        <div class="page-title">🗓️ جدول النشر الأسبوعي</div>
+        <div class="page-sub">خطة النشر التلقائي للأسبوع القادم</div>
+      </div>
+      <div class="card">
+        <div class="schedule-grid" id="scheduleGrid"></div>
+        <div style="display:flex;gap:14px;margin-top:20px;flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px"><span style="width:12px;height:12px;background:rgba(0,135,90,0.4);border-radius:3px;display:inline-block"></span> مقال AI</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px"><span style="width:12px;height:12px;background:rgba(21,101,192,0.4);border-radius:3px;display:inline-block"></span> تحديث RSS</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px"><span style="width:12px;height:12px;background:rgba(232,160,32,0.4);border-radius:3px;display:inline-block"></span> استيراد وظائف</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===== TOAST =====
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== RSS FEED =====
+const rssFeedData = [
+  { source:'Rekrute', color:'#e74c3c', title:'15 وظيفة جديدة في قطاع IT بالدار البيضاء', date:'منذ 30 دقيقة', url:'https://rekrute.com', views:'142' },
+  { source:'Emploi.ma', color:'#3498db', title:'أكبر الشركات المغربية تفتح باب التوظيف 2024', date:'منذ ساعة', url:'https://emploi.ma', views:'89' },
+  { source:'Rekrute', color:'#e74c3c', title:'فرص عمل في قطاع المحاسبة بالرباط', date:'منذ 2 ساعة', url:'https://rekrute.com', views:'67' },
+  { source:'Emploi.ma', color:'#3498db', title:'Stage d\'été dans les banques marocaines', date:'منذ 3 ساعات', url:'https://emploi.ma', views:'234' },
+  { source:'Rekrute', color:'#e74c3c', title:'مناصب شغل في شركات الاتصالات بطنجة', date:'منذ 4 ساعات', url:'https://rekrute.com', views:'55' },
+  { source:'Emploi.ma', color:'#3498db', title:'Offres d\'emploi dans la logistique à Casablanca', date:'منذ 5 ساعات', url:'https://emploi.ma', views:'178' },
+];
+
+function renderFeed() {
+  document.getElementById('feedItems').innerHTML = rssFeedData.map(item => `
+    <div class="feed-item">
+      <span class="feed-source-tag" style="background:${item.color}22;color:${item.color}">${item.source}</span>
+      <div class="feed-content">
+        <div class="feed-title"><a href="${item.url}" target="_blank">${item.title}</a></div>
+        <div class="feed-meta">🕐 ${item.date} · 👁️ ${item.views} مشاهدة · 🔗 رابط للمصدر الأصلي</div>
+      </div>
+      <div class="feed-actions">
+        <button class="btn-sm btn-green" onclick="toast('✅ تم إضافة الرابط للموقع')">نشر</button>
+        <button class="btn-sm btn-red" onclick="this.closest('.feed-item').remove()">حذف</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function refreshRSS() {
+  const bar = document.getElementById('rssLoading');
+  bar.classList.add('show');
+  setTimeout(() => {
+    bar.classList.remove('show');
+    toast('✅ تم تحديث ' + rssFeedData.length + ' رابط من المصادر');
+    renderFeed();
+  }, 1800);
+}
+
+function toggleSource(el, name) {
+  toast(el.checked ? `✅ تم تفعيل ${name}` : `⏸️ تم إيقاف ${name}`);
+}
+
+function addSource() {
+  const url = prompt('أدخل رابط RSS Feed:');
+  if (url) toast('✅ تمت إضافة المصدر: ' + url);
+}
+
+// ===== AI WRITER =====
+function selectTopic(el) {
+  document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+const aiArticles = [
+  {
+    title: '10 نصائح ذهبية للبحث عن عمل في المغرب عام 2024',
+    body: `يعدّ سوق العمل المغربي من أكثر الأسواق حيوية في منطقة الشرق الأوسط وشمال أفريقيا، وقد شهد تحولات جوهرية في السنوات الأخيرة مع تنامي قطاع التكنولوجيا والخدمات.
+
+**1. حسّن ملفك الشخصي على LinkedIn**
+أصبح LinkedIn المنصة الأولى للتوظيف في المغرب، خاصة للشركات الدولية العاملة بالمملكة.
+
+**2. تعلم اللغة الفرنسية بمستوى متقدم**
+لا تزال الفرنسية هي لغة العمل الأولى في معظم الشركات الكبرى بالمغرب.
+
+**3. اهتم بشبكة علاقاتك المهنية**
+في المغرب، كثير من الفرص تأتي عبر التوصيات الشخصية والمعارف.
+
+**4. استهدف المناطق الاقتصادية النشيطة**
+الدار البيضاء، الرباط، طنجة، ومراكش هي أكثر المدن توفيراً للوظائف.
+
+**5. تابع مواقع التوظيف يومياً**
+منصات مثل Jobs-MA، Rekrute وEmploi.ma تضيف مئات الوظائف أسبوعياً.
+
+**6. جهّز سيرة ذاتية بالفرنسية والعربية**
+امتلك نسختين جاهزتين لتستجيب بسرعة لأي فرصة.
+
+**7. استثمر في الشهادات الرقمية**
+Google، Microsoft، وAWS تقدم شهادات مجانية تفتح أبواباً كثيرة.
+
+**8. ابحث عن فرص التدريب أولاً**
+كثير من الشركات تحول المتدربين إلى موظفين دائمين.
+
+**9. تعلم مهارة جديدة كل 3 أشهر**
+سوق العمل يتطور بسرعة، والمهارات التقنية في طلب متزايد.
+
+**10. اصبر وكن منتظماً**
+البحث عن عمل جيد يستغرق وقتاً، لكن الاستمرار هو مفتاح النجاح.`
+  },
+  {
+    title: 'أفضل القطاعات للعمل في المغرب خلال 2024',
+    body: `تشهد المملكة المغربية نمواً متسارعاً في عدة قطاعات اقتصادية، مما يخلق فرص عمل متميزة للشباب المغربي والكفاءات العائدة من الخارج.
+
+**قطاع التكنولوجيا والرقمنة**
+يُعدّ من أسرع القطاعات نمواً، مع طلب كبير على مطوري البرمجيات ومتخصصي الأمن المعلوماتي وخبراء الذكاء الاصطناعي.
+
+**قطاع السياحة والضيافة**
+مع هدف المملكة استقطاب 17.5 مليون سائح سنوياً، تتضاعف الحاجة للكوادر البشرية المؤهلة في هذا القطاع.
+
+**قطاع الطاقات المتجددة**
+تطمح المغرب للوصول إلى 52% من الطاقة المتجددة بحلول 2030، مما يفتح آفاقاً واسعة للمهندسين والتقنيين.
+
+**قطاع اللوجستيك والموانئ**
+ميناء طنجة المتوسط يجعل المغرب مركزاً لوجستياً محورياً، مع طلب متزايد على خبراء سلاسل التوريد.`
+  }
+];
+
+let aiIndex = 0;
+function generateAI() {
+  const btn = document.getElementById('genBtn');
+  const bar = document.getElementById('aiLoading');
+  const output = document.getElementById('aiOutput');
+  btn.disabled = true;
+  bar.classList.add('show');
+  output.classList.remove('show');
+
+  setTimeout(() => {
+    bar.classList.remove('show');
+    btn.disabled = false;
+    const article = aiArticles[aiIndex % aiArticles.length];
+    aiIndex++;
+    document.getElementById('aiTitle').textContent = article.title;
+    document.getElementById('aiBody').textContent = article.body;
+    output.classList.add('show');
+    toast('✅ تم توليد المقال بنجاح!');
+  }, 2200);
+}
+
+function publishArticle() {
+  const title = document.getElementById('aiTitle').textContent;
+  if (title) {
+    publishedData.unshift({ title, type:'AI', date:'الآن', views:'0', color:'var(--green-light)', typeName:'🤖 AI' });
+    renderPublished();
+    toast('🎉 تم نشر المقال على الموقع!');
+  }
+}
+
+function copyArticle() {
+  const text = document.getElementById('aiTitle').textContent + '\n\n' + document.getElementById('aiBody').textContent;
+  navigator.clipboard?.writeText(text);
+  toast('📋 تم نسخ النص!');
+}
+
+function saveSchedule() { toast('💾 تم حفظ جدول النشر التلقائي!'); }
+
+// ===== API =====
+function syncAPI(name) {
+  toast(`🔄 جاري المزامنة مع ${name}...`);
+  setTimeout(() => toast(`✅ تم استيراد ${Math.floor(Math.random()*50+20)} وظيفة من ${name}`), 2000);
+}
+function saveAPISettings() { toast('💾 تم حفظ إعدادات API!'); }
+
+// ===== PUBLISHED TABLE =====
+const publishedData = [
+  { title:'10 نصائح للبحث عن عمل في المغرب', type:'AI', date:'اليوم 09:00', views:'342', color:'var(--green-light)', typeName:'🤖 AI' },
+  { title:'وظائف IT بالدار البيضاء — Rekrute', type:'RSS', date:'اليوم 08:30', views:'89', color:'#60A5FA', typeName:'📡 RSS' },
+  { title:'38 وظيفة جديدة — Adzuna', type:'API', date:'اليوم 06:00', views:'1,240', color:'var(--gold)', typeName:'🔌 API' },
+  { title:'أفضل القطاعات للعمل 2024', type:'AI', date:'أمس 20:00', views:'567', color:'var(--green-light)', typeName:'🤖 AI' },
+  { title:'Stage d\'été — Emploi.ma', type:'RSS', date:'أمس 14:00', views:'234', color:'#60A5FA', typeName:'📡 RSS' },
+];
+
+function renderPublished() {
+  document.getElementById('articlesBody').innerHTML = publishedData.map(a => `
+    <tr>
+      <td style="font-weight:600;max-width:300px">${a.title}</td>
+      <td><span class="article-type-badge" style="background:${a.color}22;color:${a.color}">${a.typeName}</span></td>
+      <td style="color:var(--text2)">${a.date}</td>
+      <td style="color:var(--text2)">👁️ ${a.views}</td>
+      <td>
+        <button class="btn-sm btn-red" onclick="this.closest('tr').remove();toast('🗑️ تم حذف المقال')">حذف</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ===== SCHEDULE GRID =====
+const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const scheduleData = [
+  ['slot-ai','slot-rss','slot-jobs'],
+  ['slot-ai','slot-rss',''],
+  ['slot-ai','slot-rss','slot-jobs'],
+  ['slot-ai','slot-rss',''],
+  ['slot-ai','slot-rss','slot-jobs'],
+  ['slot-rss','',''],
+  ['slot-ai','slot-rss',''],
+];
+const slotLabels = { 'slot-ai':'🤖 AI 09:00', 'slot-rss':'📡 RSS 12:00', 'slot-jobs':'💼 API 15:00', '':'فراغ' };
+
+function renderSchedule() {
+  document.getElementById('scheduleGrid').innerHTML = days.map((day, i) => `
+    <div class="schedule-day">
+      <div class="schedule-day-name">${day}</div>
+      <div class="schedule-slots">
+        ${scheduleData[i].map(slot => `<div class="schedule-slot ${slot || 'slot-empty'}">${slotLabels[slot]}</div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== INIT =====
+renderFeed();
+renderPublished();
+renderSchedule();
+</script>
+</body>
+</html>
